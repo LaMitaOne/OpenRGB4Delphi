@@ -26,7 +26,7 @@ OpenRGB: https://openrgb.org/
 
 ---
 
-## 🎨 FMX Showcase Demo (`OpenRGB4Delphi_Demo.exe`)
+## 🎨 FMX Showcase Demo (`OpenRGBSample.exe`)
 
 The repository includes a ready-to-run FireMonkey demo application to inspect devices and stream real-time effects at ~40–60 FPS:
 
