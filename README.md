@@ -2,7 +2,7 @@
    
 A zero-dependency, pure Object Pascal client library and real-time FireMonkey showcase for the **OpenRGB SDK** (Delphi 11 / 12 / 13, Win64).   
    
-Built using only standard Delphi RTL units (`System.Net.Socket`), with precompiled binaries and full source included—no external libraries or installations required.    
+Built using only standard Delphi RTL units (`System.Net.Socket`), with precompiled binaries and full source included—no external libraries or installations required. (except OpenRGB itself)    
             
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/LaMitaOne/OpenRGB4Delphi)    
       
