@@ -1,4 +1,4 @@
-# OpenRGB4Delphi 1.0
+# OpenRGB4Delphi v1.0
    
 A zero-dependency, pure Object Pascal client library and real-time FireMonkey showcase for the **OpenRGB SDK** (Delphi 11 / 12 / 13, Win64).   
    
