@@ -1,0 +1,332 @@
+object MainForm: TMainForm
+  Left = 0
+  Top = 0
+  Caption = 'OpenRGB4Delphi - FMX Effect Showcase'
+  ClientHeight = 668
+  ClientWidth = 920
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  DesignerMasterStyle = 0
+  object lblHost: TLabel
+    Position.X = 12.000000000000000000
+    Position.Y = 21.000000000000000000
+    Size.Width = 40.000000000000000000
+    Size.Height = 16.000000000000000000
+    Size.PlatformDefault = False
+    Text = 'Host:'
+    TabOrder = 0
+  end
+  object edtHost: TEdit
+    Touch.InteractiveGestures = [LongTap, DoubleTap]
+    TabOrder = 1
+    Text = '127.0.0.1'
+    Position.X = 56.000000000000000000
+    Position.Y = 16.000000000000000000
+    Size.Width = 130.000000000000000000
+    Size.Height = 22.000000000000000000
+    Size.PlatformDefault = False
+  end
+  object lblPort: TLabel
+    Position.X = 196.000000000000000000
+    Position.Y = 21.000000000000000000
+    Size.Width = 34.000000000000000000
+    Size.Height = 16.000000000000000000
+    Size.PlatformDefault = False
+    Text = 'Port:'
+    TabOrder = 2
+  end
+  object edtPort: TEdit
+    Touch.InteractiveGestures = [LongTap, DoubleTap]
+    TabOrder = 3
+    FilterChar = '0123456789'
+    Text = '6742'
+    Position.X = 234.000000000000000000
+    Position.Y = 16.000000000000000000
+    Size.Width = 60.000000000000000000
+    Size.Height = 22.000000000000000000
+    Size.PlatformDefault = False
+    OnKeyDown = edtPortKeyDown
+  end
+  object btnConnect: TButton
+    Position.X = 306.000000000000000000
+    Position.Y = 14.000000000000000000
+    Size.Width = 110.000000000000000000
+    Size.Height = 26.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 4
+    Text = 'Connect'
+    OnClick = btnConnectClick
+  end
+  object btnRefresh: TButton
+    Enabled = False
+    Position.X = 424.000000000000000000
+    Position.Y = 14.000000000000000000
+    Size.Width = 130.000000000000000000
+    Size.Height = 26.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 5
+    Text = 'Refresh devices'
+    OnClick = btnRefreshClick
+  end
+  object btnCustomMode: TButton
+    Enabled = False
+    Position.X = 724.000000000000000000
+    Position.Y = 14.000000000000000000
+    Size.Width = 184.000000000000000000
+    Size.Height = 26.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 6
+    Text = 'Enter custom mode'
+    OnClick = btnCustomModeClick
+  end
+  object lblDevices: TLabel
+    Position.X = 12.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 240.000000000000000000
+    Size.Height = 18.000000000000000000
+    Size.PlatformDefault = False
+    Text = 'Controllers'
+    TabOrder = 7
+  end
+  object lstDevices: TListBox
+    Position.X = 12.000000000000000000
+    Position.Y = 78.000000000000000000
+    Size.Width = 240.000000000000000000
+    Size.Height = 170.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 8
+    OnClick = lstDevicesClick
+    DisableFocusEffect = True
+    DefaultItemStyles.ItemStyle = ''
+    DefaultItemStyles.GroupHeaderStyle = ''
+    DefaultItemStyles.GroupFooterStyle = ''
+    Viewport.Width = 236.000000000000000000
+    Viewport.Height = 166.000000000000000000
+  end
+  object lblZones: TLabel
+    Position.X = 12.000000000000000000
+    Position.Y = 256.000000000000000000
+    Size.Width = 240.000000000000000000
+    Size.Height = 18.000000000000000000
+    Size.PlatformDefault = False
+    Text = 'Zones'
+    TabOrder = 9
+  end
+  object lstZones: TListBox
+    Position.X = 12.000000000000000000
+    Position.Y = 278.000000000000000000
+    Size.Width = 240.000000000000000000
+    Size.Height = 140.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 10
+    OnClick = lstZonesClick
+    DisableFocusEffect = True
+    DefaultItemStyles.ItemStyle = ''
+    DefaultItemStyles.GroupHeaderStyle = ''
+    DefaultItemStyles.GroupFooterStyle = ''
+    Viewport.Width = 236.000000000000000000
+    Viewport.Height = 136.000000000000000000
+  end
+  object lblModes: TLabel
+    Position.X = 12.000000000000000000
+    Position.Y = 426.000000000000000000
+    Size.Width = 240.000000000000000000
+    Size.Height = 18.000000000000000000
+    Size.PlatformDefault = False
+    Text = 'Hardware modes'
+    TabOrder = 11
+  end
+  object cbbMode: TComboBox
+    Position.X = 12.000000000000000000
+    Position.Y = 446.000000000000000000
+    Size.Width = 240.000000000000000000
+    Size.Height = 28.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 12
+  end
+  object btnActivateMode: TButton
+    Enabled = False
+    Position.X = 12.000000000000000000
+    Position.Y = 480.000000000000000000
+    Size.Width = 240.000000000000000000
+    Size.Height = 28.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 13
+    Text = 'Activate selected mode'
+    OnClick = btnActivateModeClick
+  end
+  object lblModeInfo: TLabel
+    Position.X = 12.000000000000000000
+    Position.Y = 514.000000000000000000
+    Size.Width = 240.000000000000000000
+    Size.Height = 80.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 14
+  end
+  object lblPreview: TLabel
+    Position.X = 264.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 448.000000000000000000
+    Size.Height = 18.000000000000000000
+    Size.PlatformDefault = False
+    Text = 'Live LED preview - click & drag to paint single LEDs'
+    TabOrder = 15
+  end
+  object pbLeds: TPaintBox
+    Position.X = 264.000000000000000000
+    Position.Y = 78.000000000000000000
+    Size.Width = 448.000000000000000000
+    Size.Height = 470.000000000000000000
+    Size.PlatformDefault = False
+    OnMouseDown = pbLedsMouseDown
+    OnMouseMove = pbLedsMouseMove
+    OnMouseUp = pbLedsMouseUp
+    OnMouseLeave = pbLedsMouseLeave
+    OnPaint = pbLedsPaint
+  end
+  object lblHint: TLabel
+    Position.X = 264.000000000000000000
+    Position.Y = 554.000000000000000000
+    Size.Width = 448.000000000000000000
+    Size.Height = 40.000000000000000000
+    Size.PlatformDefault = False
+    Text = 
+      'Painting switches to the Single LED Paint effect automatically. ' +
+      'Select a zone on the left to scope preview and effects to it.'
+    TabOrder = 16
+  end
+  object lblEffect: TLabel
+    Position.X = 724.000000000000000000
+    Position.Y = 56.000000000000000000
+    Size.Width = 184.000000000000000000
+    Size.Height = 18.000000000000000000
+    Size.PlatformDefault = False
+    Text = 'Effect'
+    TabOrder = 17
+  end
+  object cbbEffect: TComboBox
+    Position.X = 724.000000000000000000
+    Position.Y = 76.000000000000000000
+    Size.Width = 184.000000000000000000
+    Size.Height = 28.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 18
+    OnChange = cbbEffectChange
+  end
+  object lblSpeed: TLabel
+    Position.X = 724.000000000000000000
+    Position.Y = 112.000000000000000000
+    Size.Width = 184.000000000000000000
+    Size.Height = 18.000000000000000000
+    Size.PlatformDefault = False
+    Text = 'Speed'
+    TabOrder = 19
+  end
+  object trkSpeed: TTrackBar
+    CanParentFocus = True
+    Max = 10.000000000000000000
+    Min = 1.000000000000000000
+    Orientation = Horizontal
+    Position.X = 724.000000000000000000
+    Position.Y = 130.000000000000000000
+    Size.Width = 184.000000000000000000
+    Size.Height = 19.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 20
+    Value = 5.000000000000000000
+  end
+  object lblPaint: TLabel
+    Position.X = 724.000000000000000000
+    Position.Y = 170.000000000000000000
+    Size.Width = 184.000000000000000000
+    Size.Height = 18.000000000000000000
+    Size.PlatformDefault = False
+    Text = 'Paint / scanner color'
+    TabOrder = 21
+  end
+  object cbbPaint: TComboColorBox
+    Color = claWhite
+    Position.X = 724.000000000000000000
+    Position.Y = 190.000000000000000000
+    Size.Width = 184.000000000000000000
+    Size.Height = 28.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 22
+    OnChange = cbbPaintChange
+  end
+  object btnClearPaint: TButton
+    Enabled = False
+    Position.X = 724.000000000000000000
+    Position.Y = 224.000000000000000000
+    Size.Width = 184.000000000000000000
+    Size.Height = 28.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 23
+    Text = 'Clear painted LEDs'
+    OnClick = btnClearPaintClick
+  end
+  object lblSolid: TLabel
+    Position.X = 724.000000000000000000
+    Position.Y = 260.000000000000000000
+    Size.Width = 184.000000000000000000
+    Size.Height = 32.000000000000000000
+    Size.PlatformDefault = False
+    Text = 'Solid color (drag for live update)'
+    TabOrder = 24
+  end
+  object pnlSolid: TColorPanel
+    Color = claWhite
+    Position.X = 724.000000000000000000
+    Position.Y = 296.000000000000000000
+    Size.Width = 184.000000000000000000
+    Size.Height = 150.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 25
+    OnChange = pnlSolidChange
+  end
+  object btnStream: TButton
+    Enabled = False
+    Position.X = 724.000000000000000000
+    Position.Y = 454.000000000000000000
+    Size.Width = 184.000000000000000000
+    Size.Height = 34.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 26
+    Text = 'Start effect engine'
+    OnClick = btnStreamClick
+  end
+  object chkAutoCustomMode: TCheckBox
+    IsChecked = True
+    Position.X = 724.000000000000000000
+    Position.Y = 494.000000000000000000
+    Size.Width = 184.000000000000000000
+    Size.Height = 19.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 27
+    Text = 'Auto custom mode'
+  end
+  object lblFps: TLabel
+    Position.X = 724.000000000000000000
+    Position.Y = 520.000000000000000000
+    Size.Width = 184.000000000000000000
+    Size.Height = 70.000000000000000000
+    Size.PlatformDefault = False
+    Text = 'Engine stopped.'
+    TabOrder = 28
+  end
+  object lblStatus: TLabel
+    Position.X = 12.000000000000000000
+    Position.Y = 600.000000000000000000
+    Size.Width = 696.000000000000000000
+    Size.Height = 62.000000000000000000
+    Size.PlatformDefault = False
+    Text = 
+      'Not connected. Start OpenRGB with the SDK server enabled (port 6' +
+      '742), then press Connect.'
+    TabOrder = 29
+  end
+end
